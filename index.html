@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showcase Scroller</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+
+  <!-- Cinematic Loader -->
+  <div class="loader">
+    <div class="loader-content">
+      <h1 class="loader-text">SCROLLER</h1>
+      <div class="loader-line"></div>
+      <p class="loader-status">Loading Assets...</p>
+    </div>
+  </div>
+
+  <main class="hidden">
+
+
+    <!-- The Pinned Section -->
+    <section class="gallery-section">
+      <div class="gallery-wrapper">
+
+        <!-- Backgrounds -->
+        <div class="bg-container">
+          <!-- We will set the images via JS or just keep them here. 
+                         For the "Tear/Reveal" effect, we need them to be manipulatable. -->
+          <div class="bg-image active" data-src="/images/1.jpeg" style="background-image: url('/images/1.jpeg');"></div>
+          <div class="bg-image" data-src="/images/2.jpeg" style="background-image: url('/images/2.jpeg');"></div>
+          <div class="bg-image" data-src="/images/3.jpeg" style="background-image: url('/images/3.jpeg');"></div>
+          <div class="bg-image" data-src="/images/4.jpeg" style="background-image: url('/images/4.jpeg');"></div>
+          <div class="bg-image" data-src="/images/5.jpeg" style="background-image: url('/images/5.jpeg');"></div>
+          <div class="bg-image" data-src="/images/6.jpeg" style="background-image: url('/images/6.jpeg');"></div>
+          <div class="bg-image" data-src="/images/7.jpeg" style="background-image: url('/images/7.jpeg');"></div>
+          <div class="bg-image" data-src="/images/8.jpeg" style="background-image: url('/images/8.jpeg');"></div>
+        </div>
+
+        <!-- List Content -->
+        <div class="content-container">
+          <div class="gallery-list">
+
+            <div class="gallery-item">
+              <span class="index">01</span>
+              <div class="item-wrapper">
+                <h2 class="title">Responsibility</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/1.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">02</span>
+              <div class="item-wrapper">
+                <h2 class="title">Seriously?!</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/2.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">03</span>
+              <div class="item-wrapper">
+                <h2 class="title">Love? Fight!</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/3.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">04</span>
+              <div class="item-wrapper">
+                <h2 class="title">Asgard!</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/4.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">05</span>
+              <div class="item-wrapper">
+                <h2 class="title">Stranger Things</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/5.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">06</span>
+              <div class="item-wrapper">
+                <h2 class="title">Gotham</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/6.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">07</span>
+              <div class="item-wrapper">
+                <h2 class="title">Hope</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/7.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item">
+              <span class="index">08</span>
+              <div class="item-wrapper">
+                <h2 class="title">Kinetic Soul</h2>
+                <div class="thumbnail-wrapper">
+                  <div class="thumbnail">
+                    <img src="/images/8.jpeg" alt="Thumbnail">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spacer">
+      <h1>Fin.</h1>
+    </section>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

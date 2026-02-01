@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+:root {
+    --text-color: #ffffff;
+    --bg-color: #050505;
+    --loader-bg: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    /* Prevent scrolling until loaded */
+}
+
+body.loading {
+    overflow: hidden;
+}
+
+/* --- LOADER --- */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--loader-bg);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loader-text {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    color: white;
+    opacity: 0;
+    /* Animated in JS */
+    transform: translateY(20px);
+}
+
+.loader-line {
+    width: 0;
+    height: 2px;
+    background-color: white;
+    margin: 10px 0;
+}
+
+.loader-status {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    color: #666;
+    opacity: 0;
+}
+
+/* --- HERO --- */
+
+
+/* --- GALLERY --- */
+.gallery-section {
+    position: relative;
+    width: 100%;
+}
+
+.gallery-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Background will be pinned */
+.bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.bg-image.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Overlay */
+.bg-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 3;
+}
+
+/* Content */
+.content-container {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    pointer-events: none;
+}
+
+.gallery-list {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 50vh;
+}
+
+/* First item styling */
+.gallery-list .gallery-item:first-child {
+    margin-top: 50vh;
+}
+
+.gallery-item {
+    display: flex;
+    align-items: center;
+    /* Reduced opacity for inactive */
+    opacity: 0.2;
+    transition: opacity 0.5s ease;
+    pointer-events: auto;
+    padding: 4rem 2rem;
+    box-sizing: border-box;
+}
+
+.gallery-item.active {
+    opacity: 1;
+}
+
+.gallery-item .index {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 3rem;
+    width: 30px;
+}
+
+.item-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.gallery-item .title {
+    font-size: 6vw;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.thumbnail-wrapper {
+    position: relative;
+    /* This wrapper is critical for positioning the "Tear" origin */
+    margin-left: 2rem;
+    width: 0px;
+    /* Start closed */
+    height: 80px;
+    overflow: hidden;
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+}
+
+.gallery-item.active .thumbnail-wrapper {
+    width: 160px;
+    /* Expand */
+}
+
+.thumbnail {
+    width: 160px;
+    /* Fixed inner width to prevent squish */
+    height: 100%;
+    border-radius: 40px;
+    /* Pill shape */
+    overflow: hidden;
+    transform: scale(0.8);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item.active .thumbnail {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Spacer at end */
+.spacer {
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #050505;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .gallery-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .gallery-item .title {
+        font-size: 12vw;
+    }
+
+    .thumbnail-wrapper {
+        margin-left: 0;
+        height: 60px;
+    }
+
+    .gallery-item.active .thumbnail-wrapper {
+        width: 100%;
+    }
+
+    .thumbnail {
+        width: 100%;
+        border-radius: 10px;
+    }
+}
